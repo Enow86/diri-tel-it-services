@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1f3a;
+  --color-blue: #1557d6;
+  --color-fibre: #1e6bff;
+  --color-amber: #f2a900;
+  --color-steel: #5a6b85;
+  --color-mist: #f5f7fb;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-white text-navy antialiased; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+  .section { @apply py-16; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center border px-5 py-2.5 font-semibold; }
+  .btn-primary { @apply border-blue bg-blue text-white hover:bg-navy; }
+  .btn-amber { @apply border-amber bg-amber text-navy hover:brightness-110; }
+  .btn-light { @apply border-white text-white hover:bg-white hover:text-navy; }
+  .btn-outline { @apply border-navy text-navy hover:bg-navy hover:text-white; }
+  .link { @apply font-semibold text-blue underline underline-offset-4; }
+  .field { @apply grid content-start gap-1.5 text-sm font-semibold; }
+  .field em { @apply font-normal not-italic text-steel; }
+  .field input, .field select, .field textarea { @apply w-full border border-slate-400 bg-white px-3 py-2.5 text-base font-normal; }
+  .field [aria-invalid="true"] { @apply border-red-700; }
+  .error { @apply text-sm font-normal text-red-800; }
+}
+
+.fibre { stroke-dasharray: 900; animation: draw 1.6s ease-out; }
+@keyframes draw { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fibre { animation: none; }
+  html { scroll-behavior: auto; }
+}
