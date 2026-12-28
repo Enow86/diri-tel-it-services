@@ -24,7 +24,7 @@ Enquiries are sent by Resend. Set `RESEND_API_KEY`, `ENQUIRY_TO` and `ENQUIRY_FR
 1. Import the repository as a new project (Pro plan: the free plan does not allow commercial use).
 2. Add the environment variables for Production and Preview.
 3. Pushes to other branches create preview links; `main` is production.
-4. Add the domain, set `NEXT_PUBLIC_SITE_URL`, redeploy.
+4. Add the domain, set `NEXT_PUBLIC_SITE_URL`, set `SITE_LIVE=true` for Production only, redeploy.
 5. Verify the domain in Google Search Console and submit `/sitemap.xml`.
 
 Variables starting with `NEXT_PUBLIC_` are read at build time, so redeploy after changing them. Never commit `.env` files.

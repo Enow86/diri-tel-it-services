@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: siteName, template: `%s | ${siteName}` },
   twitter: { card: "summary_large_image" },
+  // Search engines stay away until the owner switches the site live.
+  robots: process.env.SITE_LIVE === "true" ? undefined : { index: false, follow: false },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
