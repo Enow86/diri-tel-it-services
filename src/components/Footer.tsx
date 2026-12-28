@@ -22,6 +22,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="space-y-2 text-sm">
           <p>{t.contact.email}: {contact.email ? <a className="underline" href={`mailto:${contact.email}`}>{contact.email}</a> : `[${na}]`}</p>
           <p>{t.contact.phone}: {contact.phone ? <a className="underline" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a> : `[${na}]`}</p>
+          <p>WhatsApp: {contact.whatsapp ? <a className="underline" href={`https://wa.me/${contact.whatsapp}`} rel="noopener noreferrer" target="_blank">{t.common.whatsapp}</a> : `[${na}]`}</p>
           <p className="pt-3">{t.common.follow}:{" "}
             {socials.map(([name, url]) => url
               ? <a key={name} className="mr-3 underline" href={url} rel="noopener noreferrer" target="_blank">{name}</a>
