@@ -29,7 +29,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </p>
         </div>
       </div>
-      <p className="border-t border-white/20 py-5 text-center text-xs text-slate-300">© {new Date().getFullYear()} DIRI TEL/IT Services. {t.common.rights}</p>
+      <p className="border-t border-white/20 pt-5 pb-36 text-center text-xs text-slate-300">© {new Date().getFullYear()} DIRI TEL/IT Services. {t.common.rights}</p>
     </footer>
   );
 }
