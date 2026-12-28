@@ -20,7 +20,10 @@ Checks: `npm run typecheck`, `npm run build`, `npm test` (after a build).
 ## Forms
 Enquiries are sent by Resend. Set `RESEND_API_KEY`, `ENQUIRY_TO` and `ENQUIRY_FROM` (an address on a domain verified in Resend). Until then the forms tell the visitor the message could not be sent. Set both Turnstile keys for stronger spam protection. The built-in rate limit is per server instance only.
 
-## Deploy on Vercel
+## Deploy on Netlify (current host)
+Import the repository in Netlify; `netlify.toml` holds the build settings. Add environment variables under the project settings and redeploy. `main` is the published site. The free plan has a monthly credit limit.
+
+## Deploy on Vercel (later, Pro plan)
 1. Import the repository as a new project (Pro plan: the free plan does not allow commercial use).
 2. Add the environment variables for Production and Preview.
 3. Pushes to other branches create preview links; `main` is production.

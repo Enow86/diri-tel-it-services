@@ -42,7 +42,7 @@ export async function sendEnquiry(_prev: FormState, data: FormData): Promise<For
   if (Object.keys(errors).length) return { status: "invalid", errors, values };
 
   const h = await headers();
-  const ip = h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  const ip = h.get("x-nf-client-connection-ip") ?? h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   if (limited(ip)) return { status: "limited", errors: {}, values };
 
   const { RESEND_API_KEY, ENQUIRY_TO, ENQUIRY_FROM } = process.env;
