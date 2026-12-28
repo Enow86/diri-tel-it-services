@@ -43,3 +43,5 @@ Variables starting with `NEXT_PUBLIC_` are read at build time, so redeploy after
 
 ## Maintenance
 Monthly: apply dependency updates on a branch (`npm outdated`, `npm audit`), check the preview, send a test enquiry.
+
+Email delivery settings are managed in the host, not in this repository.
